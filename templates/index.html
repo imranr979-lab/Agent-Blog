@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div><div class="brand-name">AgentWriter <span>AI</span></div><div class="brand-sub">Workspace</div></div>
+    </div>
+    <div class="nav-r">
+      <div class="server"><span class="pulse" id="srvDot"></span><b id="srvTitle">Checking server…</b></div>
+      <button class="new" id="newBtn"><span>+</span> New article</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">AI content workspace</div>
+      <span class="status" id="status">Ready</span>
+    </div>
+    <h1>Build technical articles <em>with an agent team</em></h1>
+    <p class="lead">Follow the research, plan, writing progress and final output in real time.</p>
+  </section>
+
+  <section class="composer">
+    <label class="clabel" for="topic">What should the agent write?</label>
+    <textarea id="topic" placeholder="Example: Build a production-ready RAG system with LangGraph, PostgreSQL and observability"></textarea>
+    <div class="row">
+      <div class="chips">
+        <span class="try">Try:</span>
+        <button class="chip" data-t="LangGraph subgraphs">LangGraph subgraphs</button>
+        <button class="chip" data-t="Production RAG">Production RAG</button>
+        <button class="chip" data-t="AI agent roundup">AI agent roundup</button>
+      </div>
+      <div class="btns">
+        <button class="stop" id="stop" hidden>■ Stop</button>
+        <button class="run" id="run">Run agent <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <ol class="flow" id="flow">
+    <li data-step="understand"><i>1</i><span>Understand request</span></li>
+    <li data-step="research"><i>2</i><span>Research sources</span></li>
+    <li data-step="plan"><i>3</i><span>Create plan</span></li>
+    <li data-step="write"><i>4</i><span>Write sections</span></li>
+    <li data-step="visuals"><i>5</i><span>Generate visuals</span></li>
+  </ol>
+
+  <section class="grid">
+    <article class="card act">
+      <div class="ch">
+        <div><div class="eyebrow">Execution</div><h3>Agent activity</h3></div>
+        <div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div>
+      </div>
+      <div class="body" id="activity">
+        <div class="empty"><div class="eico">⌁</div><b>No active run</b>
+          <p>Agent steps and completed actions will appear here.</p></div>
+      </div>
+    </article>
+
+    <article class="card pln">
+      <div class="ch">
+        <div><div class="eyebrow">Strategy</div><h3>Article plan</h3></div>
+        <span class="count" id="taskCount">0 tasks</span>
+      </div>
+      <div class="body" id="plan">
+        <div class="empty"><div class="eico">☷</div><b>Waiting for a plan</b>
+          <p>Planned sections will appear here before the agent writes them.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card out" id="outPanel" hidden>
+    <div class="ch">
+      <div><div class="eyebrow">Output</div><h3 id="outTitle">Final article</h3></div>
+      <div class="actions">
+        <button class="ghost" id="copy">Copy</button>
+        <a class="ghost solid" id="dl" href="#" download>Download .md</a>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-v="view">Preview</button>
+      <button class="tab" data-v="src">Markdown</button>
+      <button class="tab" data-v="ev">Sources</button>
+    </div>
+    <div id="v-view" class="view article"></div>
+    <textarea id="v-src" class="view src" readonly hidden></textarea>
+    <div id="v-ev" class="view" hidden></div>
+  </section>
+
+  <footer class="foot">AgentBlog AI</footer>
+</main>
+<script src="{{ url_for('static', path='js/app.js') }}"></script>
+</body>
+</html>

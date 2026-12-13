@@ -1,6 +1,7 @@
-"""AgentWriter AI - FastAPI frontend for the existing LangGraph workflow.
+"""AgentWriter AI - FastAPI frontend for the LangGraph workflow.
 
-backend.py stays unchanged; `backend.app` is the compiled LangGraph workflow.
+`backend.app` is the compiled LangGraph workflow. /api/run is protected by an optional API key and a rate limit
+(api_guard.py); /metrics exposes Prometheus metrics.
 
 Run:   python app.py            (or: uvicorn app:app --reload)
 Open:  http://127.0.0.1:8000
@@ -9,22 +10,24 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import uuid
 from pathlib import Path
 from typing import Any, Generator
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Request
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 # ------------------------------------------------------------
-# Import the existing compiled LangGraph workflow.
-# backend.py remains completely unchanged.
+# Import the compiled LangGraph workflow (importing no longer runs a demo generation).
 # ------------------------------------------------------------
+import api_guard
 from backend import app as workflow
 
 # ------------------------------------------------------------
@@ -60,6 +63,9 @@ app = FastAPI(
     description="FastAPI frontend for the existing LangGraph workflow.",
     version="1.0.0",
 )
+
+LIMITER = api_guard.configured_limiter()
+RUNS = Counter("blog_runs_total", "Workflow run requests by outcome", ["outcome"])
 
 # -------------------------------------------------------
 # Static files
@@ -548,6 +554,12 @@ def home(request: Request):
 # ---------------------------------------------------------------------------
 # Health endpoint
 # ---------------------------------------------------------------------------
+@app.get("/metrics")
+def prometheus_metrics():
+    """Prometheus scrape endpoint. Keep it off the public internet (the AWS Terraform blocks it at the load balancer)."""
+    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
 @app.get("/api/health")
 def health_check():
     return {
@@ -560,7 +572,21 @@ def health_check():
 # Agent execution endpoint
 # ---------------------------------------------------------------------------
 @app.post("/api/run")
-def run_agent(request_data: AgentRunRequest):
+def run_agent(
+    request_data: AgentRunRequest,
+    request: Request,
+    x_api_key: str | None = Header(default=None),
+):
+    # /api/run starts many billable LLM calls: require the key when BLOG_API_KEY is set, and rate-limit per client.
+    if not api_guard.key_ok(x_api_key, os.getenv("BLOG_API_KEY")):
+        RUNS.labels("unauthorized").inc()
+        raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key.")
+    client = request.client.host if request.client else "unknown"
+    if not LIMITER.allow(client):
+        RUNS.labels("rate_limited").inc()
+        raise HTTPException(status_code=429, detail="Too many runs; try again in a minute.")
+    RUNS.labels("started").inc()
+
     topic = request_data.topic.strip()
 
     if len(topic) < 3:

@@ -1,0 +1,27 @@
+groups:
+  - name: agent-blog
+    rules:
+      - alert: RunSpike                       # runaway client or leaked URL: every run costs real LLM money
+        expr: sum(increase(blog_runs_total{outcome="started"}[10m])) > 20
+        labels: {severity: ticket}
+        annotations: {summary: "More than 20 workflow runs in 10 minutes"}
+      - alert: RateLimiting
+        expr: sum(increase(blog_runs_total{outcome="rate_limited"}[10m])) > 10
+        labels: {severity: ticket}
+        annotations: {summary: "Clients are being rate limited repeatedly"}
+      - alert: UnauthorizedRuns
+        expr: sum(increase(blog_runs_total{outcome="unauthorized"}[10m])) > 5
+        labels: {severity: ticket}
+        annotations: {summary: "Repeated calls without a valid X-API-Key"}
+      - alert: EvidenceInjectionAttempts      # web results that looked like instructions to the model
+        expr: sum(increase(blog_evidence_dropped_total{reason="injection"}[1h])) > 0
+        labels: {severity: ticket}
+        annotations: {summary: "Search results were dropped as possible prompt injection; review the source domains"}
+      - alert: UnverifiedCitationsRemoved
+        expr: sum(increase(blog_citations_removed_total[1h])) > 10
+        labels: {severity: ticket}
+        annotations: {summary: "The model keeps citing URLs outside the evidence set; check prompts and the model"}
+      - alert: BlogTargetDown
+        expr: up{job="agent-blog"} == 0
+        for: 5m
+        labels: {severity: page}

@@ -1,0 +1,16 @@
+flowchart TD
+    U[Topic via UI or API] --> G{API guard: X-API-Key + rate limit}
+    G -- rejected --> X[401 / 429]
+    G --> R[router: closed_book / hybrid / open_book]
+    R -- needs research --> RS[research: Tavily web search + optional governed internal KB]
+    R -- evergreen --> O
+    RS --> SC[governance.screen_results: bad URLs, blocked hosts, injection text dropped]
+    SC --> O[orchestrator: plan sections, evidence fenced as untrusted data]
+    O --> W1[worker 1]
+    O --> W2[worker 2]
+    O --> WN[worker N]
+    W1 & W2 & WN --> EC[enforce_citations: links outside the evidence set removed]
+    EC --> RD[reducer: merge, decide images, generate and place images]
+    RD --> OUT[Markdown blog + images, download endpoint]
+    KB[(Governed KB: tenant + group ACL before ranking, quarantine at ingest)] -.-> RS
+    CP[(Postgres checkpoints)] -.-> R

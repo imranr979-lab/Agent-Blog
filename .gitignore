@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local state, secrets, generated output
+.env
+.env.*
+!.env.example
+outputs/
+infra/terraform/aws/.terraform/
+infra/terraform/aws/*.tfstate*
+infra/terraform/aws/*.tfvars

@@ -1,0 +1,21 @@
+# Render Blueprint (IaC for Render). Dashboard -> New -> Blueprint -> pick this repo. Secrets: sync:false.
+databases:
+  - name: agent-blog-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+services:
+  - type: web
+    name: agent-blog
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass          # deploy only after the GitHub checks (tests, secret scan) pass
+    plan: starter
+    envVars:
+      - {key: DATABASE_URL, fromDatabase: {name: agent-blog-db, property: connectionString}}
+      - {key: ANTHROPIC_API_KEY, sync: false}
+      - {key: TAVILY_API_KEY, sync: false}
+      - {key: GOOGLE_API_KEY, sync: false}      # Gemini image generation
+      - {key: BLOG_API_KEY, sync: false}        # required header X-API-Key on /api/run; set it, the endpoint spends money
+      - {key: BLOG_RATE_LIMIT_PER_MIN, value: "5"}
+      - {key: BLOG_BLOCKED_DOMAINS, value: ""}  # comma-separated hosts to exclude from research

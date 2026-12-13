@@ -1,41 +1,58 @@
 # Agent-Blog
 
-# How to run?
+An orchestrator-worker multi-agent technical blog writer built with LangGraph and FastAPI. A router decides whether web research is needed, a research agent gathers evidence, an orchestrator plans sections, parallel workers write them, and a reducer merges the post and generates images. State is checkpointed in PostgreSQL.
 
-1. Clone the repository to your local machine
+![Workflow](Architecture/workflow.png)
 
+## What changed in this version (governance, safety, platform)
+| Gap found in review | Change |
+|---|---|
+| Importing `backend.py` ran a **full, billable blog generation** (the demo runner was at module level, so every `uvicorn app:app` start executed it) | Runner moved under `if __name__ == "__main__":`; `CHECKPOINTER=memory` option for tests |
+| Web search text went straight into prompts (indirect prompt injection) | `governance.screen_results` drops bad URLs, blocked hosts and instruction-like text; evidence is fenced as untrusted data in prompts |
+| "Only cite Evidence URLs" was only a prompt request | `governance.enforce_citations` removes links outside the evidence set when citations are required |
+| `/api/run` was open and unlimited (each call spends LLM money) | Optional `X-API-Key` (`BLOG_API_KEY`) and per-client rate limit (`api_guard.py`) |
+| Governed-RAG design existed only as essays | `governed_rag/`: tenant + group ACL before ranking, quarantine at ingest, versioned re-ingest, tested; `schema.sql` (pgvector + row-level security) is the target design (template) |
+| No tests, CI, container or IaC | 29 key-free tests, CI, Dockerfile, compose, Render blueprint, AWS Terraform, Prometheus rules |
+
+## Platform architecture
+![Platform](Architecture/platform.png)
+
+Sources: [`Architecture/workflow.mmd`](Architecture/workflow.mmd), [`Architecture/platform.mmd`](Architecture/platform.mmd).
+
+## Quick start
 ```bash
-git clone https://github.com/imranr979-lab/Agent-Blog
-```
-
-2. Navigate to project directory
-
-```bash
-
-cd Agent-Blog
-```
-
-3. Create a Virtual environment
-
-```bash
-conda create -n agentblog python=3.11 -y
-```
-
-4. Activate the virtual environment.
-
-```bash
-conda activate agentblog
-```
-
-5. Install the required dependencies.
-
-```
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env     # ANTHROPIC_API_KEY, TAVILY_API_KEY, GOOGLE_API_KEY, DATABASE_URL
+python app.py            # http://127.0.0.1:8000
 ```
+Tests need no keys: `CHECKPOINTER=memory ANTHROPIC_API_KEY=dummy pytest -q`.
+Local stack with Postgres, Prometheus and Grafana: `docker compose up --build`.
 
-6. Run the application.
+## Configuration
+| Variable | Purpose |
+|---|---|
+| `ANTHROPIC_API_KEY`, `TAVILY_API_KEY`, `GOOGLE_API_KEY` | LLM, web search, image generation |
+| `DATABASE_URL` | PostgreSQL for LangGraph checkpoints (`sslmode=require` added if missing) |
+| `CHECKPOINTER` | `postgres` (default) or `memory` (tests only) |
+| `BLOG_API_KEY` | When set, `/api/run` requires header `X-API-Key` |
+| `BLOG_RATE_LIMIT_PER_MIN` | Runs per client per minute (default 5, 0 disables) |
+| `BLOG_BLOCKED_DOMAINS` | Comma-separated hosts excluded from research |
+| `BLOG_KB_DIR`, `BLOG_TENANT`, `BLOG_KB_GROUPS` | Optional governed internal knowledge (`.md`/`.txt` files) |
 
-```bash
-python app.py
-```
+## Observability
+`GET /metrics` (Prometheus): `blog_runs_total{outcome}`, `blog_evidence_dropped_total{reason}`, `blog_citations_removed_total`. Alert rules in `infra/observability/alert-rules.yaml` (run spikes, repeated 401/429, injection attempts, unverified citations, target down). Block `/metrics` from the public internet (the Terraform listener rule does).
 
+## Deployment
+- **Render:** `render.yaml` (web service + PostgreSQL, deploys only after checks pass).
+- **AWS:** `infra/terraform/aws` (ECS Fargate, ALB, RDS, Secrets Manager, CloudWatch alarms, GitHub OIDC role).
+- **Status:** Terraform, Render blueprint and compose were syntax-checked only, never applied or run here; CI runs `terraform validate`, `promtool` and a container health check.
+
+## Governed retrieval, honestly
+`governed_rag/` is an in-memory, lexical reference implementation of the retrieval contract: ACL filter before ranking, tenant isolation, quarantine, versioning (tested). It has no embeddings or Postgres storage yet. The app has no user login, so tenant and groups come from deployment configuration, not from a signed-in user.
+
+## Notes
+The essays in this repo (`*.md`) are design write-ups; version-specific claims in them were not re-verified, so check them against current release notes before quoting.
+
+## License
+See [LICENSE](LICENSE).

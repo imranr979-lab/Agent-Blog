@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1130" viewBox="0 0 1560 1130" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs>
+<marker id="mk" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+<marker id="mks" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#111827"/></marker>
+<marker id="mr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+<marker id="mrs" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#be123c"/></marker>
+<marker id="mg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+<marker id="mgs" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#047857"/></marker>
+<marker id="mb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#78350f"/></marker>
+<marker id="mbs" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#78350f"/></marker>
+<marker id="my" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ca8a04"/></marker>
+<marker id="mys" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ca8a04"/></marker>
+<marker id="ma" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="mas" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b45309"/></marker>
+</defs><rect width="1560" height="1130" fill="#fffdf8"/>
+<text x="780.0" y="58" font-size="40" font-weight="800" fill="#1c1917" text-anchor="middle">Agent-Blog – Architecture Overview</text>
+<text x="780.0" y="92" font-size="18" font-weight="500" fill="#9a3412" text-anchor="middle">Governed Multi-Agent Blog Writing Platform: LangGraph, FastAPI, evaluation and observability</text>
+<rect x="40" y="130" width="170" height="300" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<path d="M40,172 L40,144 Q40,130 54,130 L196,130 Q210,130 210,144 L210,172 Z" fill="#334155"/>
+<text x="125.0" y="157" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">USER</text>
+<rect x="80" y="190" width="90" height="62" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+<rect x="110" y="252" width="30" height="14" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+<rect x="95" y="266" width="60" height="8" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+<text x="125" y="320" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Enter topic,</text>
+<text x="125" y="338" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">pick mode and</text>
+<text x="125" y="356" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">options</text>
+<text x="125" y="385" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">UI or API client</text>
+<polyline points="210,280 262,280" fill="none" stroke="#111827" stroke-width="2.4" marker-end="url(#mk)"/>
+<rect x="262" y="130" width="250" height="300" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+<path d="M262,172 L262,144 Q262,130 276,130 L498,130 Q512,130 512,144 L512,172 Z" fill="#b45309"/>
+<text x="387.0" y="157" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">FRONTEND</text>
+<rect x="285" y="185" width="205" height="32" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="310" y="207" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">✓</text>
+<text x="402" y="207" font-size="15" font-weight="500" fill="#1f2937" text-anchor="middle">Planning</text>
+<rect x="285" y="225" width="205" height="32" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="310" y="247" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">✓</text>
+<text x="402" y="247" font-size="15" font-weight="500" fill="#1f2937" text-anchor="middle">Research</text>
+<rect x="285" y="265" width="205" height="32" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="310" y="287" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">✓</text>
+<text x="402" y="287" font-size="15" font-weight="500" fill="#1f2937" text-anchor="middle">Writing</text>
+<rect x="285" y="305" width="205" height="32" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="310" y="327" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">✓</text>
+<text x="402" y="327" font-size="15" font-weight="500" fill="#1f2937" text-anchor="middle">Images</text>
+<rect x="285" y="345" width="205" height="32" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="310" y="367" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">•</text>
+<text x="402" y="367" font-size="15" font-weight="500" fill="#1f2937" text-anchor="middle">Final output</text>
+<text x="387" y="412" font-size="13" font-weight="400" fill="#78350f" text-anchor="middle">Live progress via streaming</text>
+<polyline points="512,280 575,280" fill="none" stroke="#111827" stroke-width="2.4" marker-end="url(#mk)" marker-start="url(#mks)"/>
+<text x="543" y="258" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">HTTPS</text>
+<text x="543" y="304" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">SSE</text>
+<rect x="40" y="462" width="472" height="92" rx="12" fill="#fff" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="276" y="488" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">TECHNOLOGIES</text>
+<text x="276" y="514" font-size="13" font-weight="400" fill="#44403c" text-anchor="middle">HTML templates + static JS, EventSource streaming, CSS</text>
+<text x="276" y="532" font-size="13" font-weight="400" fill="#44403c" text-anchor="middle">Python, FastAPI, LangGraph, Docker</text>
+<polyline points="387,430 387,462" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#ma)"/>
+<rect x="575" y="130" width="640" height="610" rx="16" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<path d="M575,174 L575,144 Q575,130 589,130 L1201,130 Q1215,130 1215,144 L1215,174 Z" fill="#047857"/>
+<text x="895.0" y="157" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">BACKEND (FastAPI)</text>
+<rect x="600" y="188" width="185" height="112" rx="12" fill="#fff" stroke="#10b981" stroke-width="1.5"/>
+<text x="692" y="213" font-size="15" font-weight="700" fill="#065f46" text-anchor="middle">API GUARD</text>
+<text x="692" y="237" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">X-API-Key (hmac)</text>
+<text x="692" y="256" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Sliding-window rate limit</text>
+<text x="692" y="275" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">401 / 429 on reject</text>
+<rect x="805" y="188" width="185" height="112" rx="12" fill="#fff" stroke="#10b981" stroke-width="1.5"/>
+<text x="897" y="213" font-size="15" font-weight="700" fill="#065f46" text-anchor="middle">REST + SSE API</text>
+<text x="897" y="237" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">POST /api/run (stream)</text>
+<text x="897" y="256" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">GET /api/health</text>
+<text x="897" y="275" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">GET /metrics, /download</text>
+<rect x="1010" y="188" width="185" height="112" rx="12" fill="#fff" stroke="#10b981" stroke-width="1.5"/>
+<text x="1102" y="213" font-size="15" font-weight="700" fill="#065f46" text-anchor="middle">GOVERNANCE</text>
+<text x="1102" y="237" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Injection screening</text>
+<text x="1102" y="256" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Citation allow-list</text>
+<text x="1102" y="275" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Fenced evidence</text>
+<polyline points="785,244 805,244" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)" marker-start="url(#mgs)"/>
+<polyline points="990,244 1010,244" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)" marker-start="url(#mgs)"/>
+<rect x="600" y="322" width="590" height="402" rx="14" fill="#fff" stroke="#34d399" stroke-width="2"/>
+<text x="895" y="350" font-size="16" font-weight="700" fill="#065f46" text-anchor="middle">LANGGRAPH ORCHESTRATOR</text>
+<rect x="612" y="372" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="632" cy="394" r="13" fill="#047857"/>
+<text x="632" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="687.0" y="399" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Router</text>
+<text x="675.0" y="427" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">closed_book,</text>
+<text x="675.0" y="444" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">hybrid, open_book</text>
+<rect x="758" y="372" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="778" cy="394" r="13" fill="#047857"/>
+<text x="778" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="833.0" y="399" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Research</text>
+<text x="821.0" y="427" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">Tavily search +</text>
+<text x="821.0" y="444" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">governed KB</text>
+<rect x="904" y="372" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="924" cy="394" r="13" fill="#047857"/>
+<text x="924" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="979.0" y="399" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Screen</text>
+<text x="967.0" y="427" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">drop bad URLs,</text>
+<text x="967.0" y="444" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">blocked hosts,</text>
+<text x="967.0" y="461" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">injection text</text>
+<rect x="1050" y="372" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="1070" cy="394" r="13" fill="#047857"/>
+<text x="1070" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1125.0" y="399" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Planner</text>
+<text x="1113.0" y="427" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">orchestrator plans</text>
+<text x="1113.0" y="444" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">sections; evidence</text>
+<text x="1113.0" y="461" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">fenced as untrusted</text>
+<rect x="612" y="500" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="632" cy="522" r="13" fill="#047857"/>
+<text x="632" y="527" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="687.0" y="527" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Workers</text>
+<text x="675.0" y="555" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">one per section,</text>
+<text x="675.0" y="572" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">parallel, cited</text>
+<rect x="758" y="500" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="778" cy="522" r="13" fill="#047857"/>
+<text x="778" y="527" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="833.0" y="527" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Citations</text>
+<text x="821.0" y="555" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">links outside</text>
+<text x="821.0" y="572" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">the evidence</text>
+<text x="821.0" y="589" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">are removed</text>
+<rect x="904" y="500" width="126" height="108" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<circle cx="924" cy="522" r="13" fill="#047857"/>
+<text x="924" y="527" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="979.0" y="527" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">Reducer</text>
+<text x="967.0" y="555" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">merge, decide</text>
+<text x="967.0" y="572" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">images, place</text>
+<text x="967.0" y="589" font-size="11.5" font-weight="400" fill="#374151" text-anchor="middle">Gemini images</text>
+<polyline points="738,426 758,426" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<polyline points="884,426 904,426" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<polyline points="1030,426 1050,426" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<polyline points="738,554 758,554" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<polyline points="884,554 904,554" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<polyline points="1113.0,480 1113.0,490 675.0,490 675.0,500" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#mg)"/>
+<rect x="612" y="634" width="566" height="64" rx="10" fill="#fff" stroke="#047857" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="895" y="661" font-size="14" font-weight="700" fill="#064e3b" text-anchor="middle">LangGraph state + checkpoints (PostgresSaver)</text>
+<text x="895" y="684" font-size="12" font-weight="400" fill="#4b5563" text-anchor="middle">durable runs, resume, thread history</text>
+<rect x="1255" y="130" width="265" height="610" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+<path d="M1255,174 L1255,144 Q1255,130 1269,130 L1506,130 Q1520,130 1520,144 L1520,174 Z" fill="#be123c"/>
+<text x="1387.5" y="157" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">EXTERNAL SERVICES</text>
+<rect x="1275" y="192" width="225" height="108" rx="12" fill="#fff" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1387" y="224" font-size="13.5" font-weight="700" fill="#9f1239" text-anchor="middle">TAVILY SEARCH</text>
+<text x="1387" y="252" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Real-time web</text>
+<text x="1387" y="272" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">search results</text>
+<polyline points="1215,246 1275,246" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="8 5" marker-end="url(#mr)" marker-start="url(#mrs)"/>
+<rect x="1275" y="327" width="225" height="108" rx="12" fill="#fff" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1387" y="359" font-size="13.5" font-weight="700" fill="#9f1239" text-anchor="middle">ANTHROPIC CLAUDE</text>
+<text x="1387" y="387" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Planning, writing,</text>
+<text x="1387" y="407" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">reasoning (LLM)</text>
+<polyline points="1215,381 1275,381" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="8 5" marker-end="url(#mr)" marker-start="url(#mrs)"/>
+<rect x="1275" y="462" width="225" height="108" rx="12" fill="#fff" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1387" y="494" font-size="13.5" font-weight="700" fill="#9f1239" text-anchor="middle">GOOGLE GEMINI</text>
+<text x="1387" y="522" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Image generation</text>
+<text x="1387" y="542" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">for diagrams</text>
+<polyline points="1215,516 1275,516" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="8 5" marker-end="url(#mr)" marker-start="url(#mrs)"/>
+<rect x="1275" y="597" width="225" height="108" rx="12" fill="#fff" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1387" y="629" font-size="13.5" font-weight="700" fill="#9f1239" text-anchor="middle">OPTIONAL: INTERNAL KB</text>
+<text x="1387" y="657" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Tenant + group ACL</text>
+<text x="1387" y="677" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">documents (governed)</text>
+<polyline points="1215,651 1275,651" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="8 5" marker-end="url(#mr)" marker-start="url(#mrs)"/>
+<rect x="575" y="800" width="640" height="150" rx="16" fill="#fafaf9" stroke="#78350f" stroke-width="2"/>
+<text x="895" y="826" font-size="16" font-weight="700" fill="#78350f" text-anchor="middle">DATA LAYER</text>
+<rect x="592" y="840" width="142" height="96" rx="10" fill="#fff" stroke="#a16207" stroke-width="1.5"/>
+<text x="663" y="866" font-size="14" font-weight="700" fill="#78350f" text-anchor="middle">PostgreSQL</text>
+<text x="663" y="889" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">LangGraph</text>
+<text x="663" y="907" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">checkpoints</text>
+<rect x="746" y="840" width="142" height="96" rx="10" fill="#fff" stroke="#a16207" stroke-width="1.5"/>
+<text x="817" y="866" font-size="14" font-weight="700" fill="#78350f" text-anchor="middle">Markdown</text>
+<text x="817" y="889" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">blogs (.md),</text>
+<text x="817" y="907" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">download API</text>
+<rect x="900" y="840" width="142" height="96" rx="10" fill="#fff" stroke="#a16207" stroke-width="1.5"/>
+<text x="971" y="866" font-size="14" font-weight="700" fill="#78350f" text-anchor="middle">Images</text>
+<text x="971" y="889" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">/images folder,</text>
+<text x="971" y="907" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">served statically</text>
+<rect x="1054" y="840" width="142" height="96" rx="10" fill="#fff" stroke="#a16207" stroke-width="1.5"/>
+<text x="1125" y="866" font-size="14" font-weight="700" fill="#78350f" text-anchor="middle">Metrics</text>
+<text x="1125" y="889" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">Prometheus:</text>
+<text x="1125" y="907" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">runs, drops</text>
+<polyline points="663,740 663,800" fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mb)"/>
+<polyline points="817,740 817,800" fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mb)"/>
+<polyline points="971,740 971,800" fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mb)"/>
+<polyline points="1125,740 1125,800" fill="none" stroke="#78350f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mb)"/>
+<rect x="40" y="800" width="472" height="150" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="276" y="832" font-size="17" font-weight="700" fill="#854d0e" text-anchor="middle">FINAL OUTPUT</text>
+<rect x="65" y="848" width="422" height="84" rx="12" fill="#fff" stroke="#eab308" stroke-width="1.5"/>
+<text x="276" y="874" font-size="13.5" font-weight="400" fill="#374151" text-anchor="middle">Governed blog post (Markdown) + images,</text>
+<text x="276" y="894" font-size="13.5" font-weight="400" fill="#374151" text-anchor="middle">citations restricted to verified sources,</text>
+<text x="276" y="914" font-size="13.5" font-weight="400" fill="#374151" text-anchor="middle">GET /api/runs/{id}/download</text>
+<polyline points="575,712 276,712 276,800" fill="none" stroke="#ca8a04" stroke-width="2.4" marker-end="url(#my)"/>
+<rect x="40" y="985" width="1480" height="104" rx="14" fill="#f5f5f4" stroke="#57534e" stroke-width="2"/>
+<rect x="60" y="997" width="470" height="80" rx="10" fill="#fff" stroke="#44403c" stroke-width="1.8"/>
+<text x="295" y="1021" font-size="14" font-weight="700" fill="#44403c" text-anchor="middle">OFFLINE QUALITY (CI)</text>
+<text x="295" y="1045" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">29 key-free tests: governance, API, wiring</text>
+<text x="295" y="1064" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">ruff, gitleaks, docker build + health check</text>
+<rect x="550" y="997" width="470" height="80" rx="10" fill="#fff" stroke="#9a3412" stroke-width="1.8"/>
+<text x="785" y="1021" font-size="14" font-weight="700" fill="#9a3412" text-anchor="middle">ONLINE MONITORING</text>
+<text x="785" y="1045" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Prometheus: runs, rate limits, evidence dropped,</text>
+<text x="785" y="1064" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">citations removed; alert rules + Grafana</text>
+<rect x="1040" y="997" width="470" height="80" rx="10" fill="#fff" stroke="#047857" stroke-width="1.8"/>
+<text x="1275" y="1021" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">PLATFORM + IaC</text>
+<text x="1275" y="1045" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Render blueprint or AWS ECS Fargate + ALB + RDS</text>
+<text x="1275" y="1064" font-size="12.5" font-weight="400" fill="#374151" text-anchor="middle">Terraform, Secrets Manager, CloudWatch, SNS</text>
+<text x="60" y="1116" font-size="12" font-weight="700" fill="#44403c" text-anchor="start">FLOW LEGEND</text>
+<line x1="180" y1="1112" x2="235" y2="1112" stroke="#111827" stroke-width="2.4" marker-end="url(#mk)"/>
+<text x="246" y="1116" font-size="12" font-weight="400" fill="#44403c" text-anchor="start">Request / response</text>
+<line x1="410" y1="1112" x2="465" y2="1112" stroke="#be123c" stroke-width="2.4" stroke-dasharray="8 5" marker-end="url(#mr)"/>
+<text x="476" y="1116" font-size="12" font-weight="400" fill="#44403c" text-anchor="start">External API calls</text>
+<line x1="650" y1="1112" x2="705" y2="1112" stroke="#047857" stroke-width="2.4" marker-end="url(#mg)"/>
+<text x="716" y="1116" font-size="12" font-weight="400" fill="#44403c" text-anchor="start">Agent workflow</text>
+<line x1="870" y1="1112" x2="925" y2="1112" stroke="#78350f" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#mb)"/>
+<text x="936" y="1116" font-size="12" font-weight="400" fill="#44403c" text-anchor="start">Data persistence</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozODU3MzczOC1kMTg5LTQ5ZWItOGViYS1mOTRiZmIwYzM4MzEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFkpUNyiub/3la/o/7Dch7UAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNWJhZTM0NS1jNDQxLTRmNmEtYWUzZC1hZTc1N2E2OWUxODlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozDK4xk29F52Zq1Dx5GZndwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggTIA1ofiiAKzlyWk+xyYvfbVZvYER2JWUt+Shok32DiGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIQBhXHKnkBHN6+wCR9FCAAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII0Yc9ZVWqbwZaWwSz8m+zF6LEmU4R/TssWZR8xA1JwVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GV3kZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM4NTczNzM4LWQxODktNDllYi04ZWJhLWY5NGJmYjBjMzgzMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUxZTkxNzYzLTg3MDctNGY0OS04NDMwLWM1YjFkMGI0MjA2NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBMgDWh+KIArOXJaT7HJi99tVm9gRHYlZS35KGiTfYOIaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTaayH+UldN6AX4Prt320jeOnbOUXKWn4N7MEWHmpibeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggBnxt+nX8l5XVW4tkQVSa4Mg+2eg6fGkhbcyPigbfm/h0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIEv1iSaQn8QAD5g0b3MZqGrvTmBMd3uvg52VYDNxyoxlY+QBb+toLB2Gc9qdPJ4dhO+hsMitnEPz0KOi70AYzg=</c2pa:manifest></metadata></svg>

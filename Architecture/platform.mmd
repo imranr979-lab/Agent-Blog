@@ -1,0 +1,17 @@
+flowchart TD
+    PR[Pull request or push] --> T[ruff + pytest: 29 key-free tests]
+    PR --> GL[gitleaks: full history]
+    PR --> IV[terraform validate + promtool]
+    T --> DK[docker build + health check]
+    DK --> DEP{Deploy target}
+    DEP -- default --> RND[Render blueprint: web + Postgres]
+    DEP -- optional --> ECS[AWS ECS Fargate behind HTTPS ALB]
+    ALB[ALB: /metrics blocked publicly] --> ECS
+    ECS --> RDS[(RDS PostgreSQL: checkpoints)]
+    SM[Secrets Manager] -.-> ECS
+    ECS --> CW[CloudWatch alarms] --> SNS[SNS email]
+    RND --> APP[FastAPI app: API key, rate limit, governance]
+    ECS --> APP
+    APP -- /metrics --> PROM[Prometheus + alert rules]
+    PROM --> GRAF[Grafana]
+    APP <--> EXT[Anthropic, Tavily, Gemini images]

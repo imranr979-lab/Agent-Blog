@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
 from pathlib import Path
+import logging
 import time, uuid, re, json, os, psycopg
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
@@ -19,7 +20,11 @@ from psycopg.rows import dict_row
 from langgraph.checkpoint.postgres import PostgresSaver
 from dotenv import load_dotenv
 
+import governance
+
 load_dotenv()
+
+log = logging.getLogger("agent_blog")
 
 def _parse_json_list(v):
     """Accept a real list or a JSON string that contains a list."""
@@ -123,7 +128,7 @@ class ImageSpec(BaseModel):
     filename: str = Field(..., description="e.g. self_attention_flow.png")
     alt: str
     caption: str
-    prompt: str = Field(..., desciption="Prompt to send to the image model.")
+    prompt: str = Field(..., description="Prompt to send to the image model.")
 
 # size: Literal["1024X1024", "1024X1536", "1536X1024"] = "1024X1024"
 # quality: Literal["low", "medium", "high"] = "medium"
@@ -260,6 +265,31 @@ Rules:
 - Deduplicate by URL.
 """
 
+_KB = None
+
+
+def _kb_evidence(queries: List[str]) -> List[dict]:
+    """Optional governed internal knowledge (BLOG_KB_DIR). Tenant and groups come from BLOG_TENANT / BLOG_KB_GROUPS:
+    this app has no user login, so identity is deployment configuration (see governed_rag/ and the wiki)."""
+    global _KB
+    kb_dir = os.getenv("BLOG_KB_DIR")
+    if not kb_dir:
+        return []
+    from governed_rag import load_kb_dir
+    tenant = os.getenv("BLOG_TENANT", "default")
+    groups = {g.strip() for g in os.getenv("BLOG_KB_GROUPS", "all").split(",") if g.strip()}
+    if _KB is None:
+        _KB = load_kb_dir(kb_dir, tenant, groups)
+    out, seen = [], set()
+    for q in queries:
+        for h in _KB.search(q, tenant, groups, k=3):
+            if h.chunk.doc_id not in seen:
+                seen.add(h.chunk.doc_id)
+                out.append({"title": h.chunk.title, "url": f"kb://{tenant}/{h.chunk.doc_id}",
+                            "snippet": h.chunk.text[:300], "published_at": None, "source": "internal"})
+    return out
+
+
 def research_node(state: State) -> dict:
 
     # take the first 10 queries from state
@@ -272,11 +302,16 @@ def research_node(state: State) -> dict:
         try:
             raw_results.extend(_tavily_search(q, max_results=5))
         except Exception as e:
-            print(f"Search failed for {q!r}: {e}")
+            log.warning("Search failed for %r: %s", q, e)
+
+    # Web content is untrusted: drop bad URLs, blocked hosts and instruction-like text BEFORE it reaches any prompt
+    raw_results, stats = governance.screen_results(raw_results)
+    if stats["seen"] - stats["kept"]:
+        log.warning("evidence screening: %s", stats)
 
     # Deduplicate by URL and keep only items that have one
     evidence: dict[str, EvidenceItem] = {}
-    for r in raw_results:
+    for r in raw_results + _kb_evidence(queries):
         url = (r.get("url") or "").strip()
         if not url or url in evidence:
             continue
@@ -342,7 +377,7 @@ def orchestrator_node(state: State) -> dict:
                     f"Topic: {state['topic']}\n"
                     f"Mode: {mode}\n\n"
                     f"Evidence (ONLY use for fresh claims; may be empty):\n"
-                    f"{[e.model_dump() for e in evidence][:16]}"
+                    f"{governance.evidence_block([e.model_dump() for e in evidence], limit=16)}"
                 )
             ),
         ]
@@ -412,12 +447,7 @@ def worker_node(payload: dict) -> dict:
 
     bullets_text = "\n- " + "\n- ".join(task.bullets)
 
-    evidence_text = ""
-    if evidence:
-        evidence_text = "\n".join(
-            f"- {e.title}  | {e.url} |  {e.published_at or 'date:unknown'}".strip()
-            for e in evidence[:20]
-        )
+    evidence_text = governance.evidence_block([e.model_dump() for e in evidence], limit=20) if evidence else ""
 
     section_md = extract_text(llm.invoke(
         [
@@ -444,6 +474,13 @@ def worker_node(payload: dict) -> dict:
             ),
         ]
     ).content).strip()
+
+    # Enforce the grounding policy in code: when citations are required (or the blog is open_book), any link that is
+    # not in the evidence set is removed rather than trusting the model to obey "only use Evidence URLs".
+    if mode == "open_book" or task.requires_citations or task.requires_research:
+        section_md, removed = governance.enforce_citations(section_md, [e.url for e in evidence])
+        if removed:
+            log.warning("section %s: removed %d link(s) not in evidence", task.id, len(removed))
 
     return {"sections": [(task.id, section_md)]}
 
@@ -623,16 +660,21 @@ g.add_edge("reducer", END)
 # =====================================
 # PostgreSQL Checkpointer
 # =====================================
-DATABASE_URL = get_database_url()
+# CHECKPOINTER=memory is for tests and CI only (state is lost on restart); production uses PostgreSQL.
+if os.getenv("CHECKPOINTER", "postgres").lower() == "memory":
+    from langgraph.checkpoint.memory import InMemorySaver
+    checkpointer = InMemorySaver()
+else:
+    DATABASE_URL = get_database_url()
 
-_conn = psycopg.connect(
-    DATABASE_URL,
-    autocommit=True,
-    row_factory=dict_row
-)
+    _conn = psycopg.connect(
+        DATABASE_URL,
+        autocommit=True,
+        row_factory=dict_row
+    )
 
-checkpointer = PostgresSaver(_conn)
-checkpointer.setup()
+    checkpointer = PostgresSaver(_conn)
+    checkpointer.setup()
 
 app = g.compile(checkpointer=checkpointer)
 
@@ -643,52 +685,55 @@ app
 # --------------------------------------
 #def run(topic: str):
 
-config = {
-    "configurable": {"thread_id": str(uuid.uuid4())},
-    "max_concurrency": 4,
-}
-as_of: Optional[str] = None
+# NOTE: this demo run used to execute at import time, so importing backend (for example uvicorn app:app) started a
+# full, billable blog generation on every server start. It now runs only via `python backend.py`.
+if __name__ == "__main__":
+    config = {
+        "configurable": {"thread_id": str(uuid.uuid4())},
+        "max_concurrency": 4,
+    }
+    as_of: Optional[str] = None
 
-if as_of is None:
-    as_of = date.today().isoformat()
+    if as_of is None:
+        as_of = date.today().isoformat()
 
-init = {
-    "topic": "Self Attention in Transformer Architecture",
-    "mode": "",
-    "needs_research": False,
-    "queries": [],
-    "evidence": [],
-    "plan": None,
-    "as_of": as_of,
-    "recent_days": 7,
-    "sections": [],
-    "merged_md": "",
-    "md_with_placeholders": "",
-    "image_specs": [],
-    "final": "",
-}
+    init = {
+        "topic": "Self Attention in Transformer Architecture",
+        "mode": "",
+        "needs_research": False,
+        "queries": [],
+        "evidence": [],
+        "plan": None,
+        "as_of": as_of,
+        "recent_days": 7,
+        "sections": [],
+        "merged_md": "",
+        "md_with_placeholders": "",
+        "image_specs": [],
+        "final": "",
+    }
 
-t0 = time.time()
+    t0 = time.time()
 
-# Stream progress: one line per finished node
-for step in app.stream(init, config=config, stream_mode="updates"):
-    elapsed = time.time() - t0
-    for node_name in step:
-        print(f"{elapsed:6.1f}s  finished: {node_name}")
+    # Stream progress: one line per finished node
+    for step in app.stream(init, config=config, stream_mode="updates"):
+        elapsed = time.time() - t0
+        for node_name in step:
+            print(f"{elapsed:6.1f}s  finished: {node_name}")
 
-print(f"\nDone in {time.time() - t0:.1f}s")
+    print(f"\nDone in {time.time() - t0:.1f}s")
 
-# Read the real, merged state from the checkpoint (not just the last update)
-state = app.get_state(config).values
+    # Read the real, merged state from the checkpoint (not just the last update)
+    state = app.get_state(config).values
 
-plan = state.get("plan")
-print("Blog title:", plan.blog_title if plan else "n/a")
-print("Mode:", state.get("mode"))
-print("Evidence items:", len(state.get("evidence", [])))
-print("Sections written:", len(state.get("sections", [])))
-print("Final length (chars):", len(state.get("final", "")))
+    plan = state.get("plan")
+    print("Blog title:", plan.blog_title if plan else "n/a")
+    print("Mode:", state.get("mode"))
+    print("Evidence items:", len(state.get("evidence", [])))
+    print("Sections written:", len(state.get("sections", [])))
+    print("Final length (chars):", len(state.get("final", "")))
 
-# Where the file was saved
-import glob, os
-print("\nSaved in:", os.getcwd())
-print("Markdown files:", glob.glob("*.md"))
+    # Where the file was saved
+    import glob, os
+    print("\nSaved in:", os.getcwd())
+    print("Markdown files:", glob.glob("*.md"))

@@ -1,6 +1,23 @@
 # Agent-Blog
 
-An orchestrator-worker multi-agent technical blog writer built with LangGraph and FastAPI. A router decides whether web research is needed, a research agent gathers evidence, an orchestrator plans sections, parallel workers write them, and a reducer merges the post and generates images. State is checkpointed in PostgreSQL.
+A governed multi-agent platform that researches a topic and writes a source-backed blog post, with images, in minutes. Orchestrator-worker multi-agent blog writer (LangGraph, FastAPI, PostgreSQL) with governance controls. 
+
+## Business overview
+
+**The problem.** Teams need accurate, well-sourced technical content at a pace writers cannot sustain. Unreviewed AI drafting is fast but risky: invented facts, links that lead nowhere, text injected through web pages, and uncontrolled spend on model calls.
+
+**The solution.** Agent-Blog turns a topic into a structured blog post. A router decides whether the topic needs live research. Specialized agents plan the outline, write each section in parallel, check every citation and generate supporting diagrams. The result is a Markdown post with images and a download link.
+
+**Why it is trustworthy**
+
+- **Sources are verified.** A link survives only if it came from the evidence the agents actually retrieved. Everything else is removed before publication.
+- **Untrusted content is contained.** Web results are screened for malicious instructions, and the remaining text is handed to the model as data, not as commands.
+- **Spend is controlled.** The run endpoint can require an API key and enforces a per-client rate limit, because every run makes many paid model calls.
+- **Private knowledge stays private.** An optional internal knowledge base applies tenant and group access rules before any ranking, so one team's documents never reach another team's post.
+- **Operations are visible.** Runs, rejections, dropped evidence and removed citations are exported as metrics with alert rules.
+
+**Who it is for.** Content, developer-relations and engineering teams that publish technical writing and need a repeatable, auditable process. It is also a reference implementation of production practices for agentic AI: governance, evaluation hooks, observability and infrastructure as code.
+
 
 ![Workflow](Architecture/workflow.png)
 

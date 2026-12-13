@@ -19,3 +19,4 @@ prometheus-client==0.26.0
 pytest==9.2.0
 ruff==0.17.7
 httpx==0.29.0
+langchain-anthropic==1.7.12
